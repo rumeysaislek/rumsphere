@@ -24,6 +24,26 @@ body{background:var(--paper)}.shell{max-width:1280px}.site-header{position:absol
 @media(max-width:1100px){.nav-links{gap:15px;font-size:10px}.brand{font-size:24px}.curated-card img{height:220px}}
 @media(max-width:760px){.site-header{z-index:30}.nav{min-height:84px}.nav-links{top:84px;background:#171810;padding:25px;gap:14px}.nav-links>a{font-size:13px}.menu-toggle{font-size:12px}.hero{min-height:650px;height:90svh;padding:125px 20px 110px;border-radius:0 0 50% 5% / 0 0 4% 1%}.hero-background{object-position:43% center}.hero .eyebrow{font-size:8px;letter-spacing:.17em}.hero h1{font-size:clamp(45px,10vw,70px);margin:25px auto}.hero-summary{font-size:13px}.hero-summary br{display:none}.hero-actions{gap:22px}.hero-actions .button{font-size:10px}.hero-scroll{bottom:42px;font-size:8px;white-space:nowrap}.curated{padding:45px 0 50px}.curated-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px}.curated-card:last-child{grid-column:1/-1;width:calc(50% - 7px);justify-self:center}.curated-card img{height:240px}.curated-card h2{font-size:19px}.manifesto{padding:65px 0}.manifesto h2{font-size:42px}.manifesto p:last-child br{display:none}.section{padding:65px 0}.collaboration{padding:60px 0}.collab-layout{gap:30px}.services-image{display:block;position:static;margin:0 0 30px}.services-image img{max-height:440px;width:100%;object-fit:contain}.services-image p{text-align:center;font-size:22px}.work h3,.video-card h3{font-size:18px}.video-actions .button{padding:10px;font-size:10px}.video-actions{gap:8px}.video-actions .text-link{font-size:11px}.contact{padding:60px 0}.footer-top{flex-wrap:wrap}.footer-links{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.curated-card img{transition:none}}
+</style><style id="gallery-cleanup">
+/* Calm, aligned galleries with uncropped media. */
+.portfolio-grid,.video-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 28px;align-items:start}
+.work,.work:nth-child(6n+2),.work:nth-child(even){margin:0}
+.work-button{aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;background:#1b1c17}
+.work-button img,.work:nth-child(6n+2) img{width:100%;height:100%;aspect-ratio:auto;object-fit:contain}
+.work figcaption{display:block;min-height:64px;padding:15px 0 0;margin:0;border-bottom:1px solid var(--line);padding-bottom:14px}
+.work h3,.video-card h3{font-size:19px;line-height:1.4;margin:0}
+.work .category{display:block;margin-top:5px;font-size:10px;letter-spacing:.08em;color:var(--muted)}
+.video-card video{aspect-ratio:9/16;width:100%;height:auto;object-fit:contain}
+.video-card figcaption{min-height:70px;border-bottom:1px solid var(--line);padding:15px 0}
+.video-card figcaption p{margin-top:5px;font-size:10px;letter-spacing:.04em}
+.video-actions{flex-wrap:wrap;gap:10px}.video-actions .button{flex:1}
+.portfolio-bottom,.video-controls{justify-content:center;flex-direction:column;gap:12px;border:0;padding-bottom:0;margin-top:40px}
+.portfolio-bottom p,.video-controls p{margin:0;font-size:11px}
+.filter-bar{border-top:0;border-bottom:1px solid var(--line);padding:0 0 22px;margin-bottom:32px;gap:8px}
+.filter{font-size:12px;padding:10px 16px;border:1px solid var(--line)}
+#videolar{border-top:1px solid var(--line)}
+@media(max-width:760px){.portfolio-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px}.video-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 14px}.work,.work:nth-child(6n+2),.work:nth-child(even){margin:0}.work h3,.video-card h3{font-size:16px}.work figcaption{min-height:80px}.filter-bar{gap:7px}.filter{font-size:11px;padding:9px 12px}.video-actions .button{flex-basis:100%}.video-actions .text-link{margin:auto}.video-card{max-width:none}.portfolio-bottom,.video-controls{display:flex;margin-top:30px}}
+@media(max-width:420px){.video-grid{grid-template-columns:1fr}.video-card{max-width:330px;width:100%;justify-self:center}.video-actions .button{flex-basis:auto}.video-actions .text-link{margin:0}}
 </style></head>
 <body>
 
@@ -50,9 +70,9 @@ menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')
 nav.addEventListener('click',e=>{if(e.target.closest('a'))closeMenu()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){closeMenu();menu.focus()}});
 const works=[...document.querySelectorAll('.work')];const filters=[...document.querySelectorAll('.filter')];
-const more=document.getElementById('show-more');const status=document.getElementById('portfolio-status');let active='Tümü';let expanded=true;
-function updateWorks(){const matching=works.filter(w=>active==='Tümü'||w.dataset.category===active);works.forEach(w=>w.hidden=true);matching.slice(0,expanded?matching.length:6).forEach(w=>w.hidden=false);more.hidden=true;more.textContent=expanded?'Daha Az Göster −':'Tüm Çalışmaları Gör +';status.textContent=`${matching.length} çalışmadan ${expanded?matching.length:Math.min(6,matching.length)} tanesi gösteriliyor.`;}
-filters.forEach(f=>f.addEventListener('click',()=>{active=f.dataset.filter;expanded=true;filters.forEach(b=>b.setAttribute('aria-pressed',String(b===f)));updateWorks()}));
+const more=document.getElementById('show-more');const status=document.getElementById('portfolio-status');let active='Tümü';let expanded=false;
+function updateWorks(){const matching=works.filter(w=>active==='Tümü'||w.dataset.category===active);works.forEach(w=>w.hidden=true);matching.slice(0,expanded?matching.length:6).forEach(w=>w.hidden=false);more.hidden=matching.length<=6;more.textContent=expanded?'Daha Az Göster −':'Tüm Çalışmaları Gör +';status.textContent=`${matching.length} çalışmadan ${expanded?matching.length:Math.min(6,matching.length)} tanesi gösteriliyor.`;}
+filters.forEach(f=>f.addEventListener('click',()=>{active=f.dataset.filter;expanded=false;filters.forEach(b=>b.setAttribute('aria-pressed',String(b===f)));updateWorks()}));
 more.addEventListener('click',()=>{expanded=!expanded;updateWorks();if(!expanded)document.getElementById('calismalar').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})});updateWorks();
 const dialog=document.getElementById('work-dialog');const dialogImg=document.getElementById('dialog-img');const dialogTitle=document.getElementById('dialog-title');const dialogMeta=document.getElementById('dialog-meta');let current=0;let opener=null;
 function renderWork(){const w=works[current];const b=w.querySelector('.work-button');dialogImg.src=b.dataset.full;dialogImg.alt=b.querySelector('img').alt;dialogTitle.textContent=w.querySelector('h3').textContent;dialogMeta.textContent=`RUMSPHERE AI STUDIO · ${w.dataset.category} · AI çalışması`;}
@@ -62,9 +82,9 @@ document.getElementById('dialog-prev').addEventListener('click',()=>navigateWork
 dialog.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();navigateWork(1)}if(e.key==='ArrowLeft'){e.preventDefault();navigateWork(-1)}});
 document.getElementById('dialog-close').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});
 dialog.addEventListener('close',()=>{document.body.classList.remove('modal-open');if(opener)opener.focus({preventScroll:true})});
-const videoCards=[...document.querySelectorAll('.video-card')];const videoMore=document.getElementById('more-videos');let allVideos=true;
+const videoCards=[...document.querySelectorAll('.video-card')];const videoMore=document.getElementById('more-videos');let allVideos=false;
 function updateVideos(){videoCards.forEach((card,i)=>{card.hidden=!allVideos&&i>=6;if(card.hidden)card.querySelector('video').pause()});videoMore.textContent=allVideos?'Daha Az Göster −':'Tüm Videoları Gör +';document.getElementById('video-status').textContent=`${videoCards.length} videodan ${allVideos?videoCards.length:Math.min(6,videoCards.length)} tanesi gösteriliyor.`;}
-videoMore.hidden=true;videoMore.addEventListener('click',()=>{allVideos=!allVideos;updateVideos();if(!allVideos)document.getElementById('videolar').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})});updateVideos();
+videoMore.hidden=videoCards.length<=6;videoMore.addEventListener('click',()=>{allVideos=!allVideos;updateVideos();if(!allVideos)document.getElementById('videolar').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})});updateVideos();
 document.querySelectorAll('video').forEach(video=>video.addEventListener('play',()=>document.querySelectorAll('video').forEach(other=>{if(other!==video)other.pause()})));
 </script>
 
