@@ -87,6 +87,10 @@ body{background:var(--paper)}.shell{max-width:1280px}.site-header{position:absol
 .hero h1{font-size:clamp(34px,8.4vw,54px)}
 .hero:before{background:linear-gradient(180deg,rgba(11,15,13,.2),transparent 40%,rgba(11,15,13,.7) 100%)}
 }
+</style><style id="ambient-glow">
+/* Palette ambience: warm gold glow on the left edge, sage-green glow on the right edge. */
+body{background-color:var(--paper);background-image:radial-gradient(ellipse 38% 55% at 0% 50%,rgba(176,141,87,.22),transparent 70%),radial-gradient(ellipse 38% 55% at 100% 50%,rgba(140,169,140,.2),transparent 70%);background-attachment:fixed;background-repeat:no-repeat}
+@media(max-width:760px){body{background-image:radial-gradient(ellipse 60% 40% at 0% 55%,rgba(176,141,87,.18),transparent 70%),radial-gradient(ellipse 60% 40% at 100% 55%,rgba(140,169,140,.16),transparent 70%)}}
 </style></head>
 <body>
 
